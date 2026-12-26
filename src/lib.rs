@@ -118,6 +118,10 @@ pub async fn run_server(mut config: Config) {
             &(url_pfx.clone() + "api/lists/{list_id}/categories/{category_id}"),
             delete(api::categories::delete_category),
         )
+        .route(
+            &(url_pfx.clone() + "api/version"),
+            get(api::version::get_version),
+        )
         .with_state(server_state);
 
     let listener = tokio::net::TcpListener::bind(host_socket)

@@ -4,6 +4,7 @@ pub mod categories;
 pub mod list_items;
 pub mod lists;
 pub mod products;
+pub mod version;
 
 async fn has_access_to_list(db_conn: &sqlx::SqlitePool, list_id: i64, headers: &HeaderMap) -> bool {
     let user = headers.get("X-Forwarded-User");
